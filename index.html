@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="author" content="Salem Hernandez">
+
+    
+    <title>Bear Ninja Hunter Game</title>
+  </head>
+  <body>
+    <h2 id="message">Hello!</h2>
+    <script>
+
+      const user = {};
+      let outcome = '';
+      let options = ["BEAR","NINJA","HUNTER"];
+      user.playAgain = "YES";
+      let count = [];
+
+      //Player gives name
+      user.Name = prompt("Welcome to Bear Hunter Ninja! Please enter your name to get started: ");
+      const amessage = 'Hi ' + user.Name + '! Let`s Play!!';
+
+      while(user.playAgain == "YES"){
+
+        //Welcomes player and asks for their choice
+        alert(amessage);
+        user.Choice = prompt("Who are you: Bear, Ninja, or Hunter?");
+        if(user.Choice === null || !options.includes(user.Choice.toUpperCase()) ){
+          document.getElementById('message').innerHTML = "Invalid Entry<br>Please Press F5 to Play Again.";
+          break;
+        }
+
+
+        //Computer picks choice
+        let compChoice = options[Math.floor(Math.random() * options.length)];
+
+        //Figures out the outcome based on input
+        switch(user.Choice.toUpperCase()){
+          case "BEAR":
+              if(compChoice === "BEAR"){
+                  outcome = "You Tied!!";
+              } 
+              else if(compChoice === 'NINJA'){
+                  outcome = "You Win!!";
+              } 
+              else {
+                  outcome = "You Lose!!";
+              }
+              break;
+
+          case 'NINJA':
+              if(compChoice === 'BEAR'){
+                  outcome = "You Lose!!";
+              }
+              else if(compChoice === 'NINJA'){
+                  outcome = "You Tied!!";
+              }
+              else{
+                  outcome = "You Win!!";
+              }
+              break;
+
+          case 'HUNTER':
+              if(compChoice === 'BEAR'){
+                  outcome = "You Win!!";
+              }
+              else if(compChoice === 'NINJA'){
+                  outcome = "You Lose!!";
+              }
+              else{
+                  outcome = "You Tied!!";
+              }
+              break;
+        }
+
+        //Prints the players+computers choice on the page and prints outcome
+        alert(`${user.Name} you chose ${user.Choice}!\n The computer chose ${compChoice}!\n` + outcome);
+
+        user.playAgain = prompt(user.Name + ", would you like to play again, Yes or No?").toUpperCase();
+    }
+
+    if(document.getElementById('message').innerHTML != "Invalid Entry<br>Please Press F5 to Play Again."){
+      document.getElementById('message').innerHTML = "Please Press F5 to Play Again."
+
+    }
+      //I promise I know how to use this but I couldn't find an actual use for it, please forgive me
+      options.forEach((item) => {
+        count++;
+      });
+
+    </script>
+ </body>
+</html>
